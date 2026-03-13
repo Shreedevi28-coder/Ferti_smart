@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FertiSmart – Smart Fertilizer Optimization</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOADER OVERLAY -->
+<div class="loader-overlay" id="loader">
+  <div class="spinner"></div>
+  <div class="loader-text" id="loader-msg">Processing soil data...</div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 1 — LANGUAGE SELECTION
+════════════════════════════════ -->
+<div class="page active" id="p1">
+  <div class="p1-inner">
+    <div class="logo-mark">🌿</div>
+    <div class="p1-title">FertiSmart</div>
+    <div class="p1-sub">Smart Fertilizer Optimization System</div>
+    <div class="lang-label">Choose Your Language · மொழியை தேர்ந்தெடுக்கவும்</div>
+    <div class="lang-grid">
+      <button class="lang-btn selected" onclick="selectLang('en', this)">
+        <span class="lang-native">English</span>
+        <span class="lang-eng">English</span>
+      </button>
+      <button class="lang-btn" onclick="selectLang('ta', this)">
+        <span class="lang-native">தமிழ்</span>
+        <span class="lang-eng">Tamil</span>
+      </button>
+      <button class="lang-btn" onclick="selectLang('hi', this)">
+        <span class="lang-native">हिंदी</span>
+        <span class="lang-eng">Hindi</span>
+      </button>
+      <button class="lang-btn" onclick="selectLang('te', this)">
+        <span class="lang-native">తెలుగు</span>
+        <span class="lang-eng">Telugu</span>
+      </button>
+    </div>
+    <button class="lang-btn-full" onclick="selectLang('ml', this)">
+      <span class="lang-native">മലയാളം</span>
+      <span class="lang-eng">Malayalam</span>
+    </button>
+    <button class="continue-btn" onclick="goTo(2)">Continue →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 2 — INPUT PAGE
+════════════════════════════════ -->
+<div class="page" id="p2">
+  <div class="topbar">
+    <div class="topbar-logo">🌿 FertiSmart</div>
+    <div class="step-dots">
+      <div class="step-dot done"></div>
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+    </div>
+    <button class="topbar-lang" onclick="goTo(1)" id="lang-indicator">🌐 EN</button>
+  </div>
+  <div class="page-content">
+    <div class="page-title" id="p2-title">Enter Field Data</div>
+    <div class="page-subtitle" id="p2-sub">Sensor readings are auto-filled from Arduino. Fill in your crop details below.</div>
+
+    <!-- Sensor Section -->
+    <div class="section-card">
+      <div class="section-head"><span class="sh-icon">📡</span><span id="sensor-head">Arduino Sensor Readings</span></div>
+      <div class="sensor-grid">
+        <div class="sensor-tile">
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          <div class="st-val" id="val-n">42</div><div class="st-unit">kg/ha</div>
+          <div class="st-label" id="lbl-n">Nitrogen</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          <div class="st-val" id="val-p">28</div><div class="st-unit">kg/ha</div>
+          <div class="st-label" id="lbl-p">Phosphorus</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          <div class="st-val" id="val-k">65</div><div class="st-unit">kg/ha</div>
+          <div class="st-label" id="lbl-k">Potassium</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          <div class="st-val" id="val-moist">65</div><div class="st-unit">%</div>
+          <div class="st-label" id="lbl-moist">Moisture</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          <div class="st-val" id="val-temp">28</div><div class="st-unit">°C</div>
+          <div class="st-label" id="lbl-temp">Temperature</div>
+        </div>
+        <div class="sensor-tile">
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          <div class="st-val" id="val-humid">72</div><div class="st-unit">%</div>
+          <div class="st-label" id="lbl-humid">Humidity</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crop Section -->
+    <div class="section-card">
+      <div class="section-head"><span class="sh-icon">🌾</span><span id="crop-head">Crop Information</span></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label id="lbl-crop">Crop Type</label>
+          <select id="inp-crop">
+            <option value="">Select...</option>
+            <optgroup label="🌾 Cereals & Grains">
+              <option value="rice">🌾 Rice (Chawal)</option>
+              <option value="wheat">🌿 Wheat (Gehun)</option>
+              <option value="maize">🌽 Maize (Makka)</option>
+              <option value="jowar">🌾 Sorghum (Jowar)</option>
+              <option value="bajra">🌾 Pearl Millet (Bajra)</option>
+              <option value="ragi">🌾 Finger Millet (Ragi)</option>
+              <option value="barley">🌾 Barley (Jau)</option>
+              <option value="oats">🌾 Oats (Jai)</option>
+            </optgroup>
+            <optgroup label="🫘 Pulses">
+              <option value="chickpea">🫘 Chickpea (Chana)</option>
+              <option value="pigeonpea">🫘 Pigeon Pea (Arhar)</option>
+              <option value="blackgram">🫘 Black Gram (Urad)</option>
+              <option value="greengram">🫘 Green Gram (Moong)</option>
+              <option value="lentil">🫘 Lentil (Masoor)</option>
+              <option value="kidneybeans">🫘 Kidney Bean (Rajma)</option>
+              <option value="horsegram">🫘 Horse Gram (Kulthi)</option>
+            </optgroup>
+            <optgroup label="🌻 Oilseeds">
+              <option value="groundnut">🥜 Groundnut (Moongphali)</option>
+              <option value="mustard">🌼 Mustard (Sarson)</option>
+              <option value="sunflower">🌻 Sunflower</option>
+              <option value="soybean">🫘 Soybean</option>
+              <option value="sesame">🌿 Sesame (Til)</option>
+              <option value="castor">🌿 Castor (Arandi)</option>
+              <option value="linseed">🌿 Linseed (Alsi)</option>
+              <option value="safflower"> Safflower (Kusum)</option>
+            </optgroup>
+            <optgroup label="💰 Cash Crops">
+              <option value="sugarcane">🎋 Sugarcane (Ganna)</option>
+              <option value="cotton">☁️ Cotton (Kapas)</option>
+              <option value="jute">🌿 Jute (Pat)</option>
+              <option value="tobacco">🌿 Tobacco</option>
+            </optgroup>
+            <optgroup label="🥬 Vegetables">
+              <option value="tomato">🍅 Tomato</option>
+              <option value="potato">🥔 Potato (Aloo)</option>
+              <option value="onion">🧅 Onion (Pyaz)</option>
+              <option value="brinjal">🍆 Brinjal</option>
+              <option value="cauliflower">🥦 Cauliflower</option>
+              <option value="cabbage">🥬 Cabbage</option>
+              <option value="carrot">🥕 Carrot</option>
+              <option value="spinach">🌿 Spinach (Palak)</option>
+              <option value="okra">🌿 Okra (Bhindi)</option>
+              <option value="bittergourd">🥒 Bitter Gourd (Karela)</option>
+              <option value="pumpkin">🎃 Pumpkin (Kaddu)</option>
+            </optgroup>
+            <optgroup label="🍎 Fruits">
+              <option value="mango">🥭 Mango (Aam)</option>
+              <option value="banana">🍌 Banana (Kela)</option>
+              <option value="coconut">🥥 Coconut (Nariyal)</option>
+              <option value="papaya">🍈 Papaya (Papita)</option>
+              <option value="guava">🍐 Guava (Amrud)</option>
+              <option value="pomegranate">🍎 Pomegranate (Anar)</option>
+              <option value="grapes">🍇 Grapes (Angoor)</option>
+              <option value="watermelon">🍉 Watermelon (Tarbooz)</option>
+            </optgroup>
+            <optgroup label="🌶️ Spices">
+              <option value="turmeric">🌿 Turmeric (Haldi)</option>
+              <option value="ginger">🫚 Ginger (Adrak)</option>
+              <option value="chilli">🌶️ Chilli (Mirch)</option>
+              <option value="garlic">🧄 Garlic (Lehsun)</option>
+              <option value="cardamom">🌿 Cardamom (Elaichi)</option>
+              <option value="blackpepper">🌿 Black Pepper</option>
+              <option value="coriander">🌿 Coriander (Dhaniya)</option>
+              <option value="cumin">🌿 Cumin (Jeera)</option>
+            </optgroup>
+            <optgroup label="🍵 Plantation Crops">
+              <option value="tea">🍵 Tea (Chai)</option>
+              <option value="coffee">☕ Coffee</option>
+              <option value="rubber">🌿 Rubber</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="lbl-stage">Growth Stage</label>
+          <select id="inp-stage">
+            <option value="">Select...</option>
+            <option value="seedling">🌱 Seedling</option>
+            <option value="vegetative">🌿 Vegetative</option>
+            <option value="flowering">🌸 Flowering</option>
+            <option value="fruiting">🍃 Fruiting</option>
+            <option value="harvest">🌾 Pre-Harvest</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-group">
+          <label id="lbl-area">Field Area (hectares)</label>
+          <input type="number" id="inp-area" placeholder="e.g. 2.5" min="0.1" step="0.1">
+        </div>
+      </div>
+    </div>
+
+    <!-- Climate Section -->
+    <div class="section-card">
+      <div class="section-head"><span class="sh-icon">🌤️</span><span id="climate-head">Climatic Conditions</span></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label id="lbl-season">Season</label>
+          <select id="inp-season">
+            <option value="">Select...</option>
+            <option value="summer">☀️ Summer</option>
+            <option value="monsoon">🌧️ Monsoon</option>
+            <option value="postmonsoon">⛅ Post-Monsoon</option>
+            <option value="winter">❄️ Winter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="lbl-rain">Rainfall (mm)</label>
+          <input type="number" id="inp-rain" placeholder="e.g. 120" min="0">
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-group">
+          <label id="lbl-region">Region / State</label>
+          <select id="inp-region">
+            <option value="">Select state...</option>
+            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+            <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+            <option>Goa</option><option>Gujarat</option><option>Haryana</option>
+            <option>Himachal Pradesh</option><option>Jharkhand</option>
+            <option>Karnataka</option><option>Kerala</option>
+            <option>Madhya Pradesh</option><option>Maharashtra</option>
+            <option>Manipur</option><option>Meghalaya</option><option>Mizoram</option>
+            <option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+            <option>Rajasthan</option><option>Sikkim</option>
+            <option selected>Tamil Nadu</option>
+            <option>Telangana</option><option>Tripura</option>
+            <option>Uttar Pradesh</option><option>Uttarakhand</option>
+            <option>West Bengal</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <button class="action-btn" onclick="goToScores()">⚡ <span id="analyze-btn-txt">Analyze Now</span></button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 3 — SCORES
+════════════════════════════════ -->
+<div class="page" id="p3">
+  <div class="topbar">
+    <div class="topbar-logo">🌿 FertiSmart</div>
+    <div class="step-dots">
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot active"></div><div class="step-dot"></div>
+    </div>
+    <button class="topbar-lang" onclick="goTo(1)" id="lang-ind-3">🌐 EN</button>
+  </div>
+  <div class="page-content">
+    <div class="page-title" id="p3-title">Your Farm Scores</div>
+    <div class="page-subtitle" id="p3-sub">Based on your soil readings and crop data</div>
+    <div class="score-hero">
+      <div class="overall-ring">
+        <svg viewBox="0 0 120 120" width="130" height="130">
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fill" id="overall-ring-circle" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring-label">
+          <div class="ring-score" id="overall-score">74</div>
+          <div class="ring-grade" id="overall-grade">Grade B+</div>
+        </div>
+      </div>
+      <div class="score-hero-title" id="overall-label">Overall Farm Score</div>
+      <div class="score-hero-sub" id="overall-desc">Good — Your soil needs moderate attention</div>
+    </div>
+    <div class="score-cards">
+      <div class="score-card full">
+        <div class="sc-head"><span class="sc-title" id="npk-title">NPK Status</span></div>
+        <div class="npk-rows">
+          <div class="npk-row">
+            <span class="npk-lbl">N</span>
+            <div class="npk-bar-bg"><div class="npk-bar bar-n" id="bar-n" style="width:42%"></div></div>
+            <span class="npk-val" id="npk-n-val">42</span>
+            <span class="npk-badge badge-low" id="npk-n-badge">LOW</span>
+          </div>
+          <div class="npk-row">
+            <span class="npk-lbl">P</span>
+            <div class="npk-bar-bg"><div class="npk-bar bar-p" id="bar-p" style="width:56%"></div></div>
+            <span class="npk-val" id="npk-p-val">28</span>
+            <span class="npk-badge badge-med" id="npk-p-badge">MED</span>
+          </div>
+          <div class="npk-row">
+            <span class="npk-lbl">K</span>
+            <div class="npk-bar-bg"><div class="npk-bar bar-k" id="bar-k" style="width:78%"></div></div>
+            <span class="npk-val" id="npk-k-val">65</span>
+            <span class="npk-badge badge-opt" id="npk-k-badge">OPT</span>
+          </div>
+        </div>
+      </div>
+      <div class="score-card">
+        <div class="sc-head"><span class="sc-title" id="moist-title">Moisture</span><span class="sc-badge badge-good">GOOD</span></div>
+        <div class="sc-val" id="sc-moist">65<span class="sc-unit">%</span></div>
+        <div class="mini-bar-bg"><div class="mini-bar bar-moist" style="width:65%"></div></div>
+      </div>
+      <div class="score-card">
+        <div class="sc-head"><span class="sc-title" id="ph-title">Soil pH</span><span class="sc-badge badge-good">NEUTRAL</span></div>
+        <div class="sc-val" id="sc-ph">6.8</div>
+        <div class="mini-bar-bg"><div class="mini-bar bar-ph" style="width:68%"></div></div>
+      </div>
+      <div class="score-card">
+        <div class="sc-head"><span class="sc-title" id="health-title">Soil Health</span><span class="sc-badge badge-good">GOOD</span></div>
+        <div class="sc-val" id="sc-health">72<span class="sc-unit">/100</span></div>
+        <div class="mini-bar-bg"><div class="mini-bar bar-health" id="bar-health" style="width:72%"></div></div>
+      </div>
+      <div class="score-card">
+        <div class="sc-head"><span class="sc-title" id="eco-title">Eco Score</span><span class="sc-badge badge-good" id="eco-badge">B+</span></div>
+        <div class="sc-val" id="sc-eco">78<span class="sc-unit">/100</span></div>
+        <div class="mini-bar-bg"><div class="mini-bar bar-eco" id="bar-eco" style="width:78%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <button class="action-btn" onclick="goTo(4)">💡 <span id="suggest-btn-txt">Get Suggestions</span></button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 4 — SUGGESTIONS
+════════════════════════════════ -->
+<div class="page" id="p4">
+  <div class="topbar">
+    <div class="topbar-logo">🌿 FertiSmart</div>
+    <div class="step-dots">
+      <div class="step-dot done"></div><div class="step-dot done"></div>
+      <div class="step-dot done"></div><div class="step-dot active"></div>
+    </div>
+    <button class="topbar-lang" onclick="goTo(1)" id="lang-ind-4">🌐 EN</button>
+  </div>
+  <div class="page-content">
+    <div class="page-title" id="p4-title">Recommendations</div>
+    <div class="page-subtitle" id="p4-sub">Tailored for your field and crop</div>
+    <div class="sugg-card">
+      <div class="sugg-head">
+        <div class="sugg-icon icon-green">🧪</div>
+        <div class="sugg-head-text">
+          <div class="sh-title" id="fert-title">Fertilizer Recommendation</div>
+          <div class="sh-sub" id="fert-sub">Best match for your soil & crop</div>
+        </div>
+      </div>
+      <div class="fert-highlight">
+        <div class="fert-icon">🌾</div>
+        <div>
+          <div class="fert-name" id="fert-name">Compound Fertilizer NPK 15-15-15</div>
+          <div class="fert-sub-text" id="fert-desc">Balanced nutrition · Rice · Vegetative stage</div>
+        </div>
+      </div>
+      <div class="dose-grid">
+        <div class="dose-tile"><div class="dose-val" id="dose-per-ha">95</div><div class="dose-lbl">kg / ha</div></div>
+        <div class="dose-tile"><div class="dose-val" id="dose-total">238</div><div class="dose-lbl">kg Total</div></div>
+        <div class="dose-tile"><div class="dose-val">3 days</div><div class="dose-lbl">Apply Within</div></div>
+      </div>
+    </div>
+    <div class="sugg-card">
+      <div class="sugg-head">
+        <div class="sugg-icon icon-gold">⏰</div>
+        <div class="sugg-head-text">
+          <div class="sh-title" id="timing-title">When to Apply</div>
+          <div class="sh-sub" id="timing-sub">Based on season & moisture levels</div>
+        </div>
+      </div>
+      <div class="warning-item warn-ok"><span class="warn-icon">🌅</span><span id="timing-text">Apply early morning (6–8 AM). Monsoon season — wait for a dry window of 48 hours after rain.</span></div>
+    </div>
+    <div class="sugg-card">
+      <div class="sugg-head">
+        <div class="sugg-icon icon-red">⚠️</div>
+        <div class="sugg-head-text">
+          <div class="sh-title" id="warn-title">Warnings & Alerts</div>
+          <div class="sh-sub" id="warn-sub">Critical items to address</div>
+        </div>
+      </div>
+      <div class="warning-item warn-danger"><span class="warn-icon">🔴</span><span id="warn1">Nitrogen critically low (42 kg/ha). Add urea supplement within 72 hours.</span></div>
+      <div class="warning-item warn-warn"><span class="warn-icon">🟡</span><span id="warn2">Phosphorus is medium — consider DAP top-up at next cycle.</span></div>
+      <div class="warning-item warn-ok"><span class="warn-icon">🟢</span><span id="warn3">Potassium and pH are optimal. No additional action needed.</span></div>
+    </div>
+    <div class="sugg-card">
+      <div class="sugg-head">
+        <div class="sugg-icon icon-teal">🌍</div>
+        <div class="sugg-head-text">
+          <div class="sh-title" id="tips-title">Eco-Friendly Tips</div>
+          <div class="sh-sub" id="tips-sub">Sustainable farming for your region</div>
+        </div>
+      </div>
+      <div class="tip-item"><div class="tip-dot"></div><span id="tip1">Split fertilizer into 2–3 doses instead of one large dose to reduce runoff.</span></div>
+      <div class="tip-item"><div class="tip-dot"></div><span id="tip2">Use neem-coated urea to slow nitrogen release and reduce soil acidification.</span></div>
+      <div class="tip-item"><div class="tip-dot"></div><span id="tip3">Avoid applying within 3 meters of water bodies to prevent chemical runoff.</span></div>
+    </div>
+    <div class="sugg-card">
+      <div class="sugg-head">
+        <div class="sugg-icon icon-gold">💰</div>
+        <div class="sugg-head-text">
+          <div class="sh-title" id="cost-title">Estimated Cost</div>
+          <div class="sh-sub">Approximate market price</div>
+        </div>
+      </div>
+      <div class="cost-big"><span class="cost-cur">₹</span><span class="cost-num" id="cost-val">4,750</span></div>
+      <div class="cost-note" id="cost-note">For 238 kg of NPK 15-15-15 at approx. ₹20/kg</div>
+    </div>
+    <button class="restart-btn" onclick="goTo(2)" id="restart-btn">↺ Analyze Another Field</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
